@@ -52,7 +52,7 @@ export default class PotdExtension extends Extension {
         this._refresh().catch(() => { });
 
         const refreshKeys = [
-            'enable-bing', 'enable-wikimedia', 'enable-spotlight', 'download-folder'
+            'enable-bing', 'enable-wikimedia', 'enable-spotlight', 'changes-per-day', 'download-folder'
         ];
 
         this._signalIds = [];
@@ -80,22 +80,27 @@ export default class PotdExtension extends Extension {
         return enabled.length > 0 ? enabled : ['bing'];
     }
 
-    _getProviderIndex(date, providers) {
-        const sliceLength = 24 / providers.length;
-        return Math.floor(date.getHours() / sliceLength) % providers.length;
+    _getChangesPerDay() {
+        const val = this._settings?.get_int('changes-per-day') || 3;
+        return Math.min(24, Math.max(1, val));
+    }
+
+    _getSlotIndex(date, changesPerDay) {
+        return Math.floor(date.getHours() * changesPerDay / 24);
     }
 
     _updateNextUpdateLabel() {
         if (!this._nextUpdateItem || !this._settings) return;
         const providers = this._getEnabledProviders();
+        const changesPerDay = this._getChangesPerDay();
         const now = new Date();
-        const sliceLength = 24 / providers.length;
-        const currentIndex = this._getProviderIndex(now, providers);
-        const nextHour = (Math.floor(now.getHours() / sliceLength) + 1) * sliceLength;
+        const sliceLength = 24 / changesPerDay;
+        const slotIndex = this._getSlotIndex(now, changesPerDay);
+        const nextHour = (slotIndex + 1) * sliceLength;
         const nextDate = new Date(now);
-        nextDate.setHours(nextHour, 0, 0, 0);
+        nextDate.setHours(Math.floor(nextHour), Math.round((nextHour % 1) * 60), 0, 0);
         const nextTime = nextDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const nextProvider = providers[(currentIndex + 1) % providers.length];
+        const nextProvider = providers[(slotIndex + 1) % providers.length];
         this._nextUpdateItem.label.text = `Next update: ${nextTime} (${nextProvider})`;
     }
 
@@ -156,10 +161,12 @@ export default class PotdExtension extends Extension {
         try {
             this._updateNextUpdateLabel();
             const enabledProviders = this._getEnabledProviders();
+            const changesPerDay = this._getChangesPerDay();
             const now = new Date();
-            const index = this._getProviderIndex(now, enabledProviders);
+            const slotIndex = this._getSlotIndex(now, changesPerDay);
+            const index = slotIndex % enabledProviders.length;
             const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-            const sliceKey = `${dateKey}-${enabledProviders[index]}`;
+            const sliceKey = `${dateKey}-slot${slotIndex}-${enabledProviders[index]}`;
 
             if (this._lastSuccessKey === sliceKey) {
                 return;

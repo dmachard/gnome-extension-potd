@@ -38,6 +38,29 @@ export default class DailyPhotoPreferences extends ExtensionPreferences {
         settings.bind('enable-spotlight', spotlightRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         autoGroup.add(spotlightRow);
 
+        const changesValues = [1, 2, 3, 4, 6, 8, 12, 24];
+        const changesModel = Gtk.StringList.new([
+            '1 (Every 24h)',
+            '2 (Every 12h)',
+            '3 (Every 8h)',
+            '4 (Every 6h)',
+            '6 (Every 4h)',
+            '8 (Every 3h)',
+            '12 (Every 2h)',
+            '24 (Every 1h)',
+        ]);
+        const changesRow = new Adw.ComboRow({
+            title: 'Changes per day',
+            model: changesModel,
+        });
+        const currentChanges = settings.get_int('changes-per-day');
+        const changesIndex = changesValues.indexOf(currentChanges);
+        changesRow.selected = changesIndex !== -1 ? changesIndex : 2;
+        changesRow.connect('notify::selected', () => {
+            settings.set_int('changes-per-day', changesValues[changesRow.selected]);
+        });
+        autoGroup.add(changesRow);
+
         // Display Group
         const displayGroup = new Adw.PreferencesGroup({
             title: 'Display',

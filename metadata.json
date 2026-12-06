@@ -1,7 +1,7 @@
 {
   "uuid": "potd@dmachard.dev",
   "name": "Picture of the day",
-  "description": "Automatically set daily wallpapers and display credits overlay from Bing and Wikimedia",
+  "description": "Automatically set daily wallpapers and display credits overlay from Bing, Wikimedia or Spotlight.",
   "shell-version": [
     "48",
     "49",
@@ -10,5 +10,5 @@
   ],
   "settings-schema": "org.gnome.shell.extensions.potd",
   "url": "https://github.com/dmachard/gnome-shell-extension-potd",
-  "version": 3
+  "version": 4
 }
