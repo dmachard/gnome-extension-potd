@@ -50,17 +50,7 @@ Developer guide: https://gjs.guide/extensions/
 Update the version in `metadata.json`, then zip and upload the extension at https://extensions.gnome.org/upload/.
 
 ```bash
-zip -r ~/potd@dmachard.dev.shell-extension.zip \
-    extension.js \
-    prefs.js \
-    bing.js \
-    wikimedia.js \
-    spotlight.js \
-    overlay.js \
-    provider.js \
-    metadata.json \
-    icons \
-    schemas/org.gnome.shell.extensions.potd.gschema.xml
+./build.sh
 ```
 
 Before uploading, you can run the Shexli static analyzer locally to catch common packaging and review issues early.
