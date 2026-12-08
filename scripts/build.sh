@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "$0")"
+OUT=$(realpath -m "${1:-$HOME/potd@dmachard.dev.shell-extension.zip}")
+cd "$(dirname "$0")/.."
 
-OUT="${1:-$HOME/potd@dmachard.dev.shell-extension.zip}"
+glib-compile-schemas schemas/
 
 rm -f "$OUT"
 zip -r "$OUT" \
@@ -14,6 +15,7 @@ zip -r "$OUT" \
     metadata.json \
     providers \
     icons \
-    schemas/org.gnome.shell.extensions.potd.gschema.xml
+    schemas/org.gnome.shell.extensions.potd.gschema.xml \
+    schemas/gschemas.compiled
 
 echo "[+] Built $OUT"

@@ -6,11 +6,11 @@ A GNOME Shell extension that automatically updates your wallpaper with daily ima
 
 ## Features
 
-- **Automatic Rotation**: Switches between enabled image sources throughout the day.
-  - Images provided by [Bing](https://www.bing.com), [Wikimedia Commons](https://commons.wikimedia.org/), or Windows Spotlight.
+- **Automatic Rotation**: Switches between enabled image sources throughout the day (configurable changes per day).
+  - Images provided by [Bing](https://www.bing.com), [Wikimedia Commons](https://commons.wikimedia.org/), or Windows Spotlight (4K).
   - Falls back to the remaining enabled sources if a provider is unavailable.
-- **Description Overlay**: Displays a minimalist info box on desktop with the image title, author, and copyright credits.
-- **Credits Metadata**: Saves image metadata alongside downloaded wallpapers.
+- **Description Overlay**: Displays a minimalist info box on desktop with the image title, description, and copyright credits.
+- **Downloads & Metadata**: Configurable download folder with sidecar `.json` metadata saved alongside wallpapers.
 
 ## Requirements
 
@@ -18,46 +18,47 @@ A GNOME Shell extension that automatically updates your wallpaper with daily ima
 
 ## Installation
 
-### From Source
+### From GitHub Release (Recommended)
 
-1. Clone this repository:
+1. Download the latest `potd@dmachard.dev.shell-extension.zip` from [Releases](https://github.com/dmachard/gnome-shell-extension-potd/releases/latest) and install it:
    ```bash
-   git clone https://github.com/dmachard/gnome-shell-extension-potd.git
-   cd gnome-shell-extension-potd
+   curl -fLO https://github.com/dmachard/gnome-shell-extension-potd/releases/latest/download/potd@dmachard.dev.shell-extension.zip
+   gnome-extensions install --force potd@dmachard.dev.shell-extension.zip
    ```
 
-2. Install the extension:
-   ```bash
-   ./install.sh
-   ```
-
-3. Restart GNOME Shell (or logout/login on Wayland), then enable the extension:
+2. Log out and log back in on Wayland (or press `Alt+F2`, type `r`, and hit Enter on X11), then enable the extension:
    ```bash
    gnome-extensions enable potd@dmachard.dev
    ```
+
+### From Source
+
+1. Clone this repository and run the installer:
+   ```bash
+   git clone https://github.com/dmachard/gnome-shell-extension-potd.git
+   cd gnome-shell-extension-potd
+   ./scripts/install.sh
+   ```
+
+2. Log out and log back in on Wayland (or restart GNOME Shell on X11), then enable the extension:
+   ```bash
+   gnome-extensions enable potd@dmachard.dev
+   ```
+
+## Development
 
 ### Local Testing
 
 Run an isolated nested GNOME Shell session without touching your host configuration:
 ```bash
-./test-local.sh
+./scripts/test.sh
 ```
 
-## Build for GNOME Extensions
+### Build Package
 
-Developer guide: https://gjs.guide/extensions/
-
-Update the version in `metadata.json`, then zip and upload the extension at https://extensions.gnome.org/upload/.
-
+Build `~/potd@dmachard.dev.shell-extension.zip` locally (or pass a custom output path):
 ```bash
-./build.sh
+./scripts/build.sh
 ```
 
-Before uploading, you can run the Shexli static analyzer locally to catch common packaging and review issues early.
-
-```bash
-virtualenv venv
-. venv/bin/activate
-pip install -U shexli
-shexli ~/potd@dmachard.dev.shell-extension.zip
-```
+Releases are built and published automatically via GitHub Actions whenever a version tag (e.g. `0.5.0`) is pushed.
