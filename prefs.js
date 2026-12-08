@@ -138,9 +138,7 @@ export default class DailyPhotoPreferences extends ExtensionPreferences {
                         settings.set_string('download-folder', path);
                         folderRow.subtitle = path;
                     }
-                } catch (_e) {
-                    // User cancelled dialog
-                }
+                } catch (_e) { }
             });
         });
 

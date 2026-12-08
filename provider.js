@@ -26,3 +26,8 @@ export class ImageProvider {
         return 'en';
     }
 }
+
+export function getDownloadDir(settings) {
+    return settings?.get_string('download-folder')
+        || GLib.build_filenamev([GLib.get_user_cache_dir(), 'potd']);
+}

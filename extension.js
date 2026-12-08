@@ -10,6 +10,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import { BingProvider } from './bing.js';
 import { WikimediaProvider } from './wikimedia.js';
 import { WindowsSpotlightProvider } from './spotlight.js';
+import { getDownloadDir } from './provider.js';
 import { Overlay } from './overlay.js';
 
 const REFRESH_INTERVAL = 3600;
@@ -238,11 +239,6 @@ export default class PotdExtension extends Extension {
         }
     }
 
-    _getDownloadDir() {
-        const customDir = this._settings?.get_string('download-folder');
-        return customDir || GLib.build_filenamev([GLib.get_user_cache_dir(), 'potd']);
-    }
-
     _saveMetadata(destDir, baseName, metadata, provider) {
         if (!metadata) return;
         const metaPath = GLib.build_filenamev([destDir, `${baseName}.json`]);
@@ -267,7 +263,7 @@ export default class PotdExtension extends Extension {
         if (!this._enabled)
             return;
 
-        const cacheDir = this._getDownloadDir();
+        const cacheDir = getDownloadDir(this._settings);
         GLib.mkdir_with_parents(cacheDir, 0o755);
 
         const baseName = GLib.compute_checksum_for_string(GLib.ChecksumType.MD5, url, -1);
