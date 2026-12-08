@@ -9,12 +9,10 @@ rm -f "$OUT"
 zip -r "$OUT" \
     extension.js \
     prefs.js \
-    bing.js \
-    wikimedia.js \
-    spotlight.js \
     overlay.js \
-    provider.js \
+    stylesheet.css \
     metadata.json \
+    providers \
     icons \
     schemas/org.gnome.shell.extensions.potd.gschema.xml
 

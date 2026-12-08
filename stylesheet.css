@@ -1,0 +1,33 @@
+.potd-indicator {
+    -natural-hpadding: 4px;
+    -minimum-hpadding: 2px;
+}
+
+.potd-menu-title {
+    font-weight: bold;
+}
+
+.potd-menu-sub {
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+.potd-overlay {
+    background-color: rgba(25, 25, 25, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 14px 24px;
+}
+
+.potd-overlay-title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.potd-overlay-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    margin-top: 4px;
+}

@@ -15,8 +15,9 @@ mkdir -p "$INSTALL_DIR/schemas"
 
 # Copy files
 echo "Copying files to $INSTALL_DIR ..."
-cp extension.js prefs.js bing.js wikimedia.js spotlight.js overlay.js provider.js metadata.json "$INSTALL_DIR/"
-cp -r icons "$INSTALL_DIR/"
+rm -f "$INSTALL_DIR"/{bing,wikimedia,spotlight,provider}.js
+cp extension.js prefs.js overlay.js stylesheet.css metadata.json "$INSTALL_DIR/"
+cp -r icons providers "$INSTALL_DIR/"
 
 # Copy GSettings schemas
 cp schemas/*.gschema.xml "$INSTALL_DIR/schemas/"
