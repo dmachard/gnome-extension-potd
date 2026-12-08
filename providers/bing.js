@@ -21,13 +21,14 @@ export class BingProvider extends ImageProvider {
         if (copyright && copyright !== description)
             description = description ? `${description}. ${copyright}` : copyright;
 
+        const link = image.copyrightlink || '';
         return {
             title: isFr ? 'Image du jour (Bing)' : 'Picture of the Day (Bing)',
             author,
             copyright,
             description,
             imageUrl: `${BING_BASE}${image.url}`,
-            infoUrl: image.copyrightlink ? `${BING_BASE}${image.copyrightlink}` : BING_BASE,
+            infoUrl: !link ? BING_BASE : (link.startsWith('http') ? link : `${BING_BASE}${link}`),
         };
     }
 }

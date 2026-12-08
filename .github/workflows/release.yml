@@ -25,9 +25,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           VERSION_NAME="${GITHUB_REF_NAME#v}"
-          VERSION_NUM=$(git tag -l | wc -l)
-          jq --arg vn "$VERSION_NAME" --argjson v "$VERSION_NUM" \
-            '.["version-name"] = $vn | .version = $v' metadata.json > metadata.json.tmp
+          jq --arg vn "$VERSION_NAME" 'del(.version) | .["version-name"] = $vn' metadata.json > metadata.json.tmp
           mv metadata.json.tmp metadata.json
 
       - name: Build extension bundle
